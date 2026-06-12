@@ -7,61 +7,71 @@
 
 ## Repo identity
 
-This repo is the **existing Free Electron desktop app** — LogosForge
-Whiteboard Desktop, part of the Free/Whiteboard product line. It is an
-application shell: it owns what is *desktop-specific* and renders its UI from
-the shared Whiteboard package.
+This repo is the **Free Whiteboard Electron alpha** — the current working
+Free desktop app (LogosForge Whiteboard Desktop).
+
+**Status: real alpha.** This is one of only two LogosForge repos containing
+real application code (the other is the Python core, `storyplanner`). Until
+a shared Whiteboard UI package is actually built and mature — a future plan,
+not a current fact — this app owns **both** its Electron behavior **and**
+the current working Free Whiteboard UI.
 
 ## What this repo owns
 
-- The Electron desktop app (main/renderer/preload wiring)
+- The current Electron desktop app (main/renderer/preload wiring)
+- **The current working Free Whiteboard UI** (until
+  `logosforge-whiteboard-shared-ui` is real and mature — future)
 - Local file behavior (open/save, recent files, file watching)
 - Native menus
 - Desktop packaging and distribution
-- Platform adapters that plug desktop capabilities into the shared UI
 
 ## What this repo must NOT own
 
-- **Shared UI components** — UI that both Free apps need belongs in
-  `logosforge-whiteboard-shared-ui`; this repo consumes it, never forks it
-- Pro/Studio features or UI — the Pro line lives in its own repos
-- Python core logic — behavior belongs in `storyplanner`, consumed via its
-  API
-- Contract definitions — types/commands/events belong in
-  `logosforge-ui-contracts`
-- Web-specific code — routing, auth, cloud storage belong in `logosforge-web`
+- Pro/Studio features or UI — the Pro line is entirely future and has its
+  own repos
+- Python core logic — behavior, data models, PSYKE, assistant, and
+  import/export belong in `storyplanner`
+- Shared TypeScript contracts — `logosforge-ui-contracts` is a future
+  scaffold; do not start building contracts here or there
+- Web-specific code — `logosforge-web` is a future scaffold
 
 ## Dependencies
 
-- **Allowed:** `logosforge-whiteboard-shared-ui`, `logosforge-ui-contracts`,
-  the `storyplanner` API, Electron, and desktop tooling.
-- **Forbidden:** `logosforge-pro-shared-ui` or anything from the Pro line,
-  Python core internals (use the API only), copying shared UI source into
-  this repo.
+- **Today:** Electron and desktop tooling, plus whatever the current alpha
+  already uses. **No LogosForge package dependencies exist** —
+  `logosforge-whiteboard-shared-ui` and `logosforge-ui-contracts` are empty
+  scaffolds with nothing to consume.
+- **Future (roadmap Phase 4):** `logosforge-whiteboard-shared-ui` and
+  `logosforge-ui-contracts`, once they are real and mature.
+- **Forbidden:** anything from the Pro line; depending on a future scaffold
+  before it is real.
 
 ## Update rules
 
-- Edit this repo only for Free **desktop-specific** behavior. If a change is
-  visual/UI and both Free apps need it, it goes to
-  `logosforge-whiteboard-shared-ui` **first**; this repo then updates the
-  dependency and adjusts integration.
-- Cascade position: last. This repo updates after `storyplanner`,
-  `logosforge-ui-contracts`, and `logosforge-whiteboard-shared-ui` have
-  released the upstream parts of a change.
-- Keep all Electron-specific capability behind the adapter layer handed to
-  the shared UI — the shared package must never learn about Electron.
+- Edit this repo for Free desktop behavior **and — today — for the Free
+  Whiteboard UI itself.** The UI lives here until extraction is decided
+  (roadmap Phase 2) and a shared package is built and mature (Phases 3–4).
+- Do **not** refactor this app toward a shared UI package, extract
+  components "in preparation," or wire in scaffold packages unless
+  explicitly instructed that the roadmap phase has begun
+  (architecture repo → `docs/ROADMAP.md`).
+- Core/backend behavior changes go to `storyplanner`, not here.
+- Improve the alpha incrementally; it is a working app, not a prototype to
+  rewrite.
 
 ## Forbidden actions
 
-- Implementing or duplicating shared UI components locally
-- Patching `node_modules` or vendoring the shared UI package
-- Adding Pro features, Pro styling, or Pro dependencies
-- Implementing core behavior (document logic, PSYKE rules) in the app
-- Defining shared types locally instead of using the contracts
+- Adding Pro features, Pro styling, or dependencies on Pro-line repos
+- Implementing Python-core behavior (project/document/PSYKE logic) in the
+  app instead of `storyplanner`
+- Premature integration: depending on, importing from, or copying code
+  to/from `logosforge-whiteboard-shared-ui` or `logosforge-ui-contracts`
+  while they are scaffolds
+- Big-bang rewrites of the working alpha
 
 ## Architecture source of truth
 
 Ecosystem rules live in **`fopearcano/logosforge-architecture`**. Before any
 cross-repo work, read there: `docs/REPO_MAP.md`, `docs/OWNERSHIP_RULES.md`,
-`docs/CHANGE_PROTOCOL.md`, `docs/DEPENDENCY_POLICY.md`. Answer the change
-protocol questions before editing.
+`docs/CHANGE_PROTOCOL.md`, `docs/DEPENDENCY_POLICY.md`, `docs/ROADMAP.md`.
+Answer the change protocol questions before editing.

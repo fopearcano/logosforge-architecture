@@ -5,6 +5,13 @@
 > If this file ever disagrees with the architecture repo, the architecture
 > repo wins.
 
+> **Status: FUTURE SCAFFOLD — no real application code lives here yet.**
+> The Pro line is entirely future. Do not scaffold or build this app until
+> the roadmap in `fopearcano/logosforge-architecture` (`docs/ROADMAP.md`)
+> explicitly reaches **Phase 6**. Today the only real LogosForge code is
+> `storyplanner` (Python core + app) and `logosforge-desktop` (Free
+> Whiteboard Electron alpha).
+
 ## Repo identity
 
 This repo is the **future Pro web app** — LogosForge Studio Web, part of the
@@ -52,9 +59,9 @@ package — the same package the Pro desktop app uses.
 - Cascade position: last. This repo updates after `storyplanner`,
   `logosforge-ui-contracts`, and `logosforge-pro-shared-ui` have released the
   upstream parts of a change.
-- Auth, cloud sync, and remote AI are **future** concerns — build
-  placeholders and seams, not premature implementations, until the roadmap
-  (architecture repo, `docs/ROADMAP.md`, Phase 6) calls for them.
+- Auth, cloud sync, and remote AI are **late-stage** concerns — build
+  placeholders and seams, not premature implementations; they arrive with or
+  after the Phase 6 web build-out (architecture repo, `docs/ROADMAP.md`).
 
 ## Forbidden actions
 

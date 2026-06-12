@@ -15,12 +15,17 @@ application code.
 
 It governs the rest of the ecosystem:
 
-- **Core:** `fopearcano/storyplanner` — the canonical Python core
-- **Shared contracts:** `fopearcano/logosforge-ui-contracts`
-- **Free / Whiteboard line:** `fopearcano/logosforge-whiteboard-shared-ui`,
-  `fopearcano/logosforge-desktop`, `fopearcano/logosforge-web`
+- **Core:** `fopearcano/storyplanner` — the canonical Python core + existing
+  Python app *(real alpha)*
+- **Free / Whiteboard line:** `fopearcano/logosforge-desktop` *(real alpha —
+  the working Free desktop app, which owns its own UI today)*;
+  `fopearcano/logosforge-whiteboard-shared-ui` and `fopearcano/logosforge-web`
+  *(future scaffolds)*
+- **Shared contracts:** `fopearcano/logosforge-ui-contracts` *(future
+  scaffold)*
 - **Pro / Studio line:** `fopearcano/logosforge-pro-shared-ui`,
   `fopearcano/logosforge-desktop-pro`, `fopearcano/logosforge-web-pro`
+  *(all future scaffolds)*
 
 ## Start here
 

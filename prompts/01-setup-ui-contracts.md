@@ -1,6 +1,13 @@
 # Prompt 01 — Set up `logosforge-ui-contracts`
 
 > Run this prompt inside `fopearcano/logosforge-ui-contracts` **only**.
+>
+> **⛔ Phase gate — do not run early.** This repo is a **future scaffold**
+> with no real code. Run this prompt only when the LogosForge roadmap
+> (`fopearcano/logosforge-architecture` → `docs/ROADMAP.md`) has explicitly
+> reached **Phase 3**, after the Phase 2 decision chose extracting a shared
+> UI. If the task does not state that Phase 3 has begun, stop and say the
+> work is premature.
 
 ---
 
@@ -9,21 +16,28 @@ Shared Contracts** package — part of the LogosForge multi-repo ecosystem.
 
 ## Ecosystem context
 
-LogosForge has one Python core (`fopearcano/storyplanner` — project logic,
-data models, PSYKE logic, assistant logic, import/export, API layer), THIS
-contracts package as the shared language, two platform-neutral shared React
-UI packages (`logosforge-whiteboard-shared-ui` for the Free/Whiteboard line,
-`logosforge-pro-shared-ui` for the Pro/Studio line), and four apps
-(`logosforge-desktop`, `logosforge-web` — Free; `logosforge-desktop-pro`,
-`logosforge-web-pro` — Pro). The architecture/control repo is
+LogosForge has one Python core (`fopearcano/storyplanner` — **real alpha**:
+project logic, data models, PSYKE logic, assistant logic, import/export,
+API/backend logic), one real app (`fopearcano/logosforge-desktop` — the
+Free Whiteboard Electron alpha, **real alpha**, which owns its own working
+UI today), THIS contracts package as the future shared language, and further
+future repos: two platform-neutral shared React UI packages
+(`logosforge-whiteboard-shared-ui` for the Free/Whiteboard line,
+`logosforge-pro-shared-ui` for the Pro/Studio line) and three more apps
+(`logosforge-web` — Free; `logosforge-desktop-pro`, `logosforge-web-pro` —
+Pro). The architecture/control repo is
 `fopearcano/logosforge-architecture`.
 
 Rules that bind this session:
 
 - One repo = one responsibility. A change belongs to the lowest shared layer
   that needs it.
-- This package is consumed by **every** frontend: both shared UI packages and
-  all four apps. It mirrors the `storyplanner` API; it never leads it.
+- Today only `storyplanner` (Python core + app) and `logosforge-desktop`
+  (Free Whiteboard Electron alpha, which owns its own working UI) contain
+  real code; the other product repos are future scaffolds.
+- This package will be consumed by **every** frontend: the shared UI
+  packages and all apps, as they become real. It mirrors the `storyplanner`
+  API; it never leads it.
 - Dependency direction: `shared UI -> contracts`, `app -> contracts`.
   Forbidden: `contracts importing app code` — this package imports nothing
   from the ecosystem and has **zero runtime dependencies**.

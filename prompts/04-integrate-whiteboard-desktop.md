@@ -1,6 +1,17 @@
 # Prompt 04 — Integrate `logosforge-desktop` with the Whiteboard shared UI
 
 > Run this prompt inside `fopearcano/logosforge-desktop` **only**.
+>
+> **⛔ Phase gate — do not run early. This is the most dangerous prompt to
+> run prematurely.** Today `logosforge-desktop` is the working Free
+> Whiteboard Electron alpha and **owns its own UI**; integrating or
+> refactoring it toward a shared package before that package is real and
+> mature would break a working app for nothing. Run this prompt only when
+> the LogosForge roadmap (`fopearcano/logosforge-architecture` →
+> `docs/ROADMAP.md`) has explicitly reached **Phase 4** — meaning
+> `logosforge-whiteboard-shared-ui` exists, is built, and is mature. If the
+> task does not state that Phase 4 has begun, stop and say the work is
+> premature.
 
 ---
 
@@ -10,13 +21,14 @@ ecosystem.
 
 ## Ecosystem context
 
-LogosForge has one Python core (`fopearcano/storyplanner`), one shared
-TypeScript contracts package (`fopearcano/logosforge-ui-contracts`), and two
-product lines. THIS app is in the Free/Whiteboard line and renders its UI
-from `fopearcano/logosforge-whiteboard-shared-ui` (simple writing UI,
-Whiteboard shell, minimal outline, minimal PSYKE access, Free visual
-identity) — the same package the future `fopearcano/logosforge-web` app will
-use. The Pro line (`logosforge-pro-shared-ui`, `logosforge-desktop-pro`,
+LogosForge has one Python core (`fopearcano/storyplanner` — real alpha), a
+shared TypeScript contracts package (`fopearcano/logosforge-ui-contracts`),
+and two product lines. THIS app is the Free Whiteboard Electron alpha. Up to
+this phase it has owned its own working UI; this prompt is the Phase 4
+integration that moves it onto
+`fopearcano/logosforge-whiteboard-shared-ui` (simple writing UI, Whiteboard
+shell, minimal outline, minimal PSYKE access, Free visual identity) — the
+same package the future `fopearcano/logosforge-web` app will use. The Pro line (`logosforge-pro-shared-ui`, `logosforge-desktop-pro`,
 `logosforge-web-pro`) is separate. The architecture/control repo is
 `fopearcano/logosforge-architecture`.
 

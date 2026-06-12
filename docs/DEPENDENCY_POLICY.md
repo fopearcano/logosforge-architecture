@@ -4,6 +4,16 @@ Dependencies point in one direction only: **from apps, down through shared
 UI, to contracts — and from frontends to the core's API.** Nothing ever
 depends upward, and the two product lines never depend on each other.
 
+## Current reality
+
+Today only `storyplanner` (Python core + app) and `logosforge-desktop`
+(Free Whiteboard Electron alpha) contain real code, and **no shared packages
+exist** — so no cross-repo package dependency is in operation at all. The
+arrows below that involve shared UI or contracts describe the **target**
+state; each activates only when the package it names is real
+([`ROADMAP.md`](ROADMAP.md), Phase 3+). Nothing may ever depend on a future
+scaffold.
+
 ## Allowed
 
 ```txt
@@ -73,6 +83,9 @@ Why each is banned:
 
 - Review every new dependency in `package.json` / `pyproject.toml` against
   this policy before merging.
+- **Never add a dependency on a future scaffold** (`logosforge-ui-contracts`
+  or either shared UI package) before that package actually exists and its
+  roadmap phase has begun — there is nothing real to depend on.
 - In shared UI packages, treat any import of `electron`, Node built-ins,
   `window.location`-style routing, or storage/auth SDKs as a policy
   violation: the change is wrongly routed (see

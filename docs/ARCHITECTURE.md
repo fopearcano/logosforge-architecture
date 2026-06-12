@@ -1,13 +1,75 @@
 # LogosForge — Global Architecture
 
-LogosForge is a writing/story-planning product family built as a multi-repo
-ecosystem with strict layer boundaries. One Python core is the source of
-truth; one TypeScript contracts package is the shared language; two product
-lines (Free/Whiteboard and Pro/Studio) each have a shared UI package and two
-apps (desktop and web). This repository — the architecture/control repo —
-documents and governs all of it.
+LogosForge is a writing/story-planning product family planned as a multi-repo
+ecosystem with strict layer boundaries. This document shows two views and
+they must never be confused:
 
-## Ecosystem diagram
+1. **Current reality** — what actually exists today (alpha).
+2. **Target architecture** — where the ecosystem is heading.
+
+Only the current-reality repos contain real code. Everything else is a
+future scaffold: an empty placeholder repo that must not be built out until
+its roadmap phase begins ([`ROADMAP.md`](ROADMAP.md)).
+
+## Current reality (alpha)
+
+```txt
+LOGOSFORGE CURRENT REALITY
+
+REAL ALPHA
+├─ fopearcano/storyplanner
+│  └─ Python core + existing Python app
+│
+└─ fopearcano/logosforge-desktop
+   └─ Free Whiteboard Electron alpha
+
+
+ARCHITECTURE / CONTROL
+└─ fopearcano/logosforge-architecture
+   └─ repo map, rules, prompts, roadmap
+
+
+FUTURE SCAFFOLDS
+├─ fopearcano/logosforge-ui-contracts
+│  └─ future shared TypeScript contracts
+│
+├─ fopearcano/logosforge-whiteboard-shared-ui
+│  └─ future Free/Whiteboard shared React UI
+│
+├─ fopearcano/logosforge-pro-shared-ui
+│  └─ future Pro/Studio shared React UI
+│
+├─ fopearcano/logosforge-desktop-pro
+│  └─ future Pro desktop app
+│
+├─ fopearcano/logosforge-web
+│  └─ future Free web app
+│
+└─ fopearcano/logosforge-web-pro
+   └─ future Pro web app
+```
+
+What this means in practice:
+
+- **`storyplanner`** is the canonical Python core **and** an existing Python
+  app. It owns Python logic, data models, project logic, PSYKE logic,
+  assistant logic, import/export logic, and API/backend logic.
+- **`logosforge-desktop`** is the current working Free desktop app. It owns
+  its current Electron behavior **and the current working Free Whiteboard
+  UI** — and keeps owning that UI until a shared UI package is actually
+  ready.
+- **No shared packages, contracts, or integrations exist yet.** There is no
+  contracts versioning, no shared UI consumption, no cross-repo package
+  dependency in operation. Those are future plans.
+- The six scaffold repos contain no real application code and must stay that
+  way until their roadmap phase begins.
+
+## Target architecture (planned)
+
+The diagram below is the **end-state vision**, kept here so every future
+repo's boundaries are already defined. In this picture, only `storyplanner`
+and `logosforge-desktop` are real today; every other node is a future
+scaffold, and every arrow into or out of a scaffold is a future integration.
 
 ```txt
 LOGOSFORGE ECOSYSTEM
@@ -89,64 +151,68 @@ PRO / STUDIO LINE
 
 ### Control / Map — `fopearcano/logosforge-architecture`
 
-This repo. It holds architecture docs, repo rules, the Claude Code workflow,
-and reusable prompts. It contains **no app code** and has **no runtime
-dependency** on anything. Every other repo references it as the source of
-truth for boundaries and workflow.
+This repo. Architecture docs, repo rules, the Claude Code workflow, and
+reusable prompts. It contains **no app code** and has **no runtime
+dependency** on anything.
 
-### Core — `fopearcano/storyplanner`
+### Core — `fopearcano/storyplanner` — REAL ALPHA
 
-The canonical Python core and single source of truth for all behavior and
-data: project logic, data models, PSYKE logic, assistant logic, import/export
-logic, and the API layer that frontends consume. The core knows nothing about
-any frontend — it has **no frontend dependency, ever**. Both product lines,
-on every platform, are built over this one core through its API.
+The canonical Python core and existing Python app: project logic, data
+models, PSYKE logic, assistant logic, import/export logic, and API/backend
+logic. The core knows nothing about any frontend — it has **no frontend
+dependency, ever**. In the target architecture, every product is built over
+this core through its API layer.
 
-### Shared language — `fopearcano/logosforge-ui-contracts`
+### Shared language — `fopearcano/logosforge-ui-contracts` — FUTURE SCAFFOLD
 
-The TypeScript contracts package: API request/response types, project and
-document models, scene/outline/PSYKE types, command names, and event names.
-It mirrors the `storyplanner` API so every frontend speaks the same language
-as the core. It is types and declarative constants only — no UI, no runtime
-app logic. Every shared UI package and every app depends on it; it depends on
-nothing.
+The planned TypeScript contracts package that will mirror the `storyplanner`
+API: API types, document models, scene/outline/PSYKE types, command and
+event names. **Nothing is built here yet** — no contracts exist, and nothing
+consumes them.
 
 ### Free / Whiteboard line
 
-The Free product is **LogosForge Whiteboard**: simple, approachable writing.
+The Free product is **LogosForge Whiteboard**.
 
-- `logosforge-whiteboard-shared-ui` — the shared React UI for the Free line:
-  simple writing UI, the Whiteboard shell, a minimal outline, minimal PSYKE
-  access, and the Free visual identity. Platform-neutral: it must run
-  unchanged in an Electron renderer and in a browser.
-- `logosforge-desktop` — the existing Free Electron desktop app. Owns
-  desktop-only behavior: local file behavior, native menus, packaging. It
-  consumes the Whiteboard shared UI; it does not define shared UI itself.
-- `logosforge-web` — the future Free web app. Owns web-only behavior: web
-  routing and, later, auth and cloud storage. It consumes the same Whiteboard
-  shared UI.
+- `logosforge-desktop` — **REAL ALPHA.** The current working Free Electron
+  desktop app. Today it owns its Electron behavior **and** the working Free
+  Whiteboard UI. In the target architecture it would consume the shared
+  Whiteboard UI package — that integration does not exist yet and only
+  happens after the shared package is real and mature.
+- `logosforge-whiteboard-shared-ui` — **FUTURE SCAFFOLD.** The planned shared
+  React UI for the Free line (simple writing UI, Whiteboard shell, minimal
+  outline, minimal PSYKE access, Free visual identity). Whether to extract
+  it at all is an explicit roadmap decision (Phase 2).
+- `logosforge-web` — **FUTURE SCAFFOLD.** The planned Free web app.
 
-### Pro / Studio line
+### Pro / Studio line — ENTIRELY FUTURE
 
-The Pro product is **LogosForge Studio**: rich, dockable, advanced.
+The Pro product is **LogosForge Studio**. No Pro code exists yet.
 
-- `logosforge-pro-shared-ui` — the shared React UI for the Pro line: the
-  advanced Studio UI, dockable workspace, advanced PSYKE, graph/mind-map
-  panels, timeline panels, and the Pro visual identity. Also strictly
-  platform-neutral.
-- `logosforge-desktop-pro` — the Pro Electron desktop app, built over the
-  Python core. Owns desktop-only Pro behavior: local AI integration, local
-  Whisper buffering, native menus, packaging. Consumes the Pro shared UI.
-- `logosforge-web-pro` — the future Pro web app. Owns web-only Pro behavior:
-  future auth/cloud sync and remote AI services. Consumes the Pro shared UI.
+- `logosforge-pro-shared-ui` — **FUTURE SCAFFOLD.** Planned shared Studio UI:
+  dockable workspace, advanced PSYKE, graph/mind-map panels, timeline panels,
+  Pro visual identity.
+- `logosforge-desktop-pro` — **FUTURE SCAFFOLD.** Planned Pro Electron app,
+  to be built over the Python core (local AI integration, local Whisper
+  buffering).
+- `logosforge-web-pro` — **FUTURE SCAFFOLD.** Planned Pro web app (future
+  auth/cloud sync, remote AI services).
 
-The two lines intentionally do **not** share UI code or a visual design
-system. What they share is the core and the contracts. See
-[`PRODUCT_LINES.md`](PRODUCT_LINES.md).
+## How a change flows
 
-## How a change flows through the system
+**Today (alpha):** there are only three destinations.
 
-Changes flow strictly downstream, from the most-shared layer to the apps:
+```txt
+core / backend / data / PSYKE / assistant / import-export  ->  storyplanner
+Free desktop app behavior AND its current UI               ->  logosforge-desktop
+docs / rules / prompts / roadmap                           ->  logosforge-architecture
+```
+
+A change that seems to belong to any other repo is **premature** — stop and
+check [`ROADMAP.md`](ROADMAP.md) and [`CHANGE_PROTOCOL.md`](CHANGE_PROTOCOL.md).
+
+**Target state (future):** once the shared layers exist, changes will flow
+strictly downstream, from the most-shared layer to the apps:
 
 ```txt
 storyplanner (core/API)
@@ -155,13 +221,8 @@ storyplanner (core/API)
              └─> apps (desktop / desktop-pro / web / web-pro)
 ```
 
-A change starts at the **lowest shared layer that needs it** and never starts
-in a consumer. The reverse direction is forbidden: apps never push code
-upstream into shared UI, shared UI never pushes into contracts, and nothing
-frontend ever enters `storyplanner`. The full rules:
-[`OWNERSHIP_RULES.md`](OWNERSHIP_RULES.md),
-[`DEPENDENCY_POLICY.md`](DEPENDENCY_POLICY.md),
-[`CLAUDE_CODE_WORKFLOW.md`](CLAUDE_CODE_WORKFLOW.md).
+That cascade activates layer by layer as the roadmap phases complete. It is
+documented now so the boundaries are ready — not because it is running.
 
 ## Related documents
 

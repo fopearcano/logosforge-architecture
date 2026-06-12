@@ -1,12 +1,20 @@
 # Prompt 05 — Build/integrate `logosforge-desktop-pro` over the core
 
 > Run this prompt inside `fopearcano/logosforge-desktop-pro` **only**.
+>
+> **⛔ Phase gate — do not run early.** This repo is a **future scaffold**
+> and the Pro line is entirely future. Run this prompt only when the
+> LogosForge roadmap (`fopearcano/logosforge-architecture` →
+> `docs/ROADMAP.md`) has explicitly reached **Phase 5**, with
+> `logosforge-pro-shared-ui` and `logosforge-ui-contracts` real and usable.
+> If the task does not state that Phase 5 has begun, stop and say the work
+> is premature.
 
 ---
 
 You are working in `fopearcano/logosforge-desktop-pro` — **LogosForge Studio
-Desktop**, the Pro Electron desktop app in the LogosForge ecosystem, built
-over the Python core.
+Desktop**, the Pro Electron desktop app of the LogosForge ecosystem, to be
+built over the Python core.
 
 ## Ecosystem context
 
@@ -17,9 +25,10 @@ and two product lines. THIS app is in the Pro/Studio line and renders its UI
 from `fopearcano/logosforge-pro-shared-ui` (advanced Studio UI, dockable
 workspace, advanced PSYKE, graph/mind-map panels, timeline panels, Pro
 visual identity) — the same package the future `fopearcano/logosforge-web-pro`
-app will use. The Free line (`logosforge-whiteboard-shared-ui`,
-`logosforge-desktop`, `logosforge-web`) is separate. The architecture/control
-repo is `fopearcano/logosforge-architecture`.
+app will use. The Free line (`logosforge-desktop` — the real Electron
+alpha — plus the future `logosforge-whiteboard-shared-ui` and
+`logosforge-web`) is separate. The architecture/control repo is
+`fopearcano/logosforge-architecture`.
 
 Rules that bind this session:
 

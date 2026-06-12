@@ -1,6 +1,14 @@
 # Prompt 02 — Set up `logosforge-whiteboard-shared-ui`
 
 > Run this prompt inside `fopearcano/logosforge-whiteboard-shared-ui` **only**.
+>
+> **⛔ Phase gate — do not run early.** This repo is a **future scaffold**
+> with no real code: the working Free Whiteboard UI currently lives inside
+> `logosforge-desktop` (the Electron alpha). Run this prompt only when the
+> LogosForge roadmap (`fopearcano/logosforge-architecture` →
+> `docs/ROADMAP.md`) has explicitly reached **Phase 3**, after the Phase 2
+> decision chose extraction. If the task does not state that Phase 3 has
+> begun, stop and say the work is premature.
 
 ---
 
@@ -10,14 +18,16 @@ Free/Whiteboard product line (LogosForge Whiteboard).
 
 ## Ecosystem context
 
-LogosForge has one Python core (`fopearcano/storyplanner`), one shared
-TypeScript contracts package (`fopearcano/logosforge-ui-contracts` — API
-types, document models, command/event names), and two product lines over
-them. The Free line is THIS package plus its two consumers:
-`fopearcano/logosforge-desktop` (existing Electron app) and
-`fopearcano/logosforge-web` (future web app). The Pro line
-(`logosforge-pro-shared-ui`, `logosforge-desktop-pro`, `logosforge-web-pro`)
-is separate and must stay separate. The architecture/control repo is
+LogosForge has one Python core (`fopearcano/storyplanner` — real alpha), a
+shared TypeScript contracts package (`fopearcano/logosforge-ui-contracts` —
+API types, document models, command/event names; built in this same phase),
+and two product lines over them. The Free line will be THIS package plus its
+two consumers: `fopearcano/logosforge-desktop` (the existing Electron alpha,
+**whose working Whiteboard UI lives in that app until this package is mature
+and Phase 4 integration happens**) and `fopearcano/logosforge-web` (future
+web app). The Pro line (`logosforge-pro-shared-ui`,
+`logosforge-desktop-pro`, `logosforge-web-pro`) is separate, entirely
+future, and must stay separate. The architecture/control repo is
 `fopearcano/logosforge-architecture`.
 
 Rules that bind this session:

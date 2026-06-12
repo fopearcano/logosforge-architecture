@@ -1,6 +1,13 @@
 # Prompt 06 — Set up `logosforge-web` (Whiteboard Web)
 
 > Run this prompt inside `fopearcano/logosforge-web` **only**.
+>
+> **⛔ Phase gate — do not run early.** This repo is a **future scaffold**.
+> Run this prompt only when the LogosForge roadmap
+> (`fopearcano/logosforge-architecture` → `docs/ROADMAP.md`) has explicitly
+> reached **Phase 6**, with `logosforge-whiteboard-shared-ui` and
+> `logosforge-ui-contracts` real and mature. If the task does not state that
+> Phase 6 has begun, stop and say the work is premature.
 
 ---
 
@@ -50,9 +57,10 @@ Scaffold the Free web app around the shared Whiteboard UI.
    adapter interfaces: browser-appropriate persistence (e.g.,
    download/upload or local storage for now), navigation, and a typed client
    for the `storyplanner` API using the contracts.
-6. **Future seams, not features.** Auth and cloud storage are Phase 6
-   concerns: leave clearly-marked seams/stubs (e.g., an interface with a
-   no-op implementation), not real implementations.
+6. **Future seams, not features.** Auth and cloud storage are late-stage
+   concerns that arrive with or after this phase: leave clearly-marked
+   seams/stubs (e.g., an interface with a no-op implementation), not real
+   implementations, unless the task explicitly asks for them.
 7. **Verification.** The app builds and runs in the browser, rendering the
    shared Whiteboard shell through the adapters.
 

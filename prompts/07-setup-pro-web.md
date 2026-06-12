@@ -1,6 +1,14 @@
 # Prompt 07 — Set up `logosforge-web-pro` (Studio Web)
 
 > Run this prompt inside `fopearcano/logosforge-web-pro` **only**.
+>
+> **⛔ Phase gate — do not run early.** This repo is a **future scaffold**
+> and the Pro line ships desktop-first. Run this prompt only when the
+> LogosForge roadmap (`fopearcano/logosforge-architecture` →
+> `docs/ROADMAP.md`) has explicitly reached **Phase 6**, with
+> `logosforge-pro-shared-ui` and `logosforge-ui-contracts` real and mature.
+> If the task does not state that Phase 6 has begun, stop and say the work
+> is premature.
 
 ---
 
@@ -51,10 +59,11 @@ Scaffold the Pro web app around the shared Studio UI.
    client for the `storyplanner` API using the contracts, and the AI adapter
    backed by **remote AI services** (this is the web counterpart of the
    desktop app's local AI).
-6. **Future seams, not features.** Auth and cloud sync are Phase 6 concerns:
-   leave clearly-marked seams/stubs (interfaces with no-op implementations).
-   The remote-AI adapter may also start as a clearly-marked stub if no
-   service endpoint exists yet.
+6. **Future seams, not features.** Auth and cloud sync are late-stage
+   concerns that arrive with or after this phase: leave clearly-marked
+   seams/stubs (interfaces with no-op implementations) unless the task
+   explicitly asks for them. The remote-AI adapter may also start as a
+   clearly-marked stub if no service endpoint exists yet.
 7. **Verification.** The app builds and runs in the browser, rendering the
    shared Studio workspace through the adapters.
 

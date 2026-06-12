@@ -5,13 +5,23 @@
 > If this file ever disagrees with the architecture repo, the architecture
 > repo wins.
 
+> **Status: FUTURE SCAFFOLD — no real application code lives here yet.**
+> The working Free Whiteboard UI currently lives inside `logosforge-desktop`
+> (the Electron alpha), not here. Do not scaffold, build, or extract UI into
+> this package until the roadmap in `fopearcano/logosforge-architecture`
+> (`docs/ROADMAP.md`) explicitly reaches **Phase 3** — and only if the
+> Phase 2 decision chose extraction. Today the only real LogosForge code is
+> `storyplanner` (Python core + app) and `logosforge-desktop`.
+
 ## Repo identity
 
-This repo is the **shared React UI package for the Free/Whiteboard product
-line** (LogosForge Whiteboard). It is consumed by both Free apps:
-`logosforge-desktop` (Electron) and `logosforge-web` (browser). It is
-**platform-neutral**: every component must run unchanged in an Electron
-renderer and in a plain browser.
+This repo will be the **shared React UI package for the Free/Whiteboard
+product line** (LogosForge Whiteboard). It will be consumed by both Free
+apps: `logosforge-desktop` (Electron — the existing alpha, whose working
+Whiteboard UI currently lives **in that app**, not here) and
+`logosforge-web` (browser — future). It is **platform-neutral**: every
+component must run unchanged in an Electron renderer and in a plain
+browser.
 
 ## What this repo owns
 

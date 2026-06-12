@@ -7,19 +7,17 @@ architecture/control repo
 [`fopearcano/logosforge-architecture`](https://github.com/fopearcano/logosforge-architecture).
 
 - **Product/layer:** LogosForge Whiteboard Web (Free line)
-- **Role:** the future Free web app — an application shell that owns
-  web-specific behavior and renders its UI from the same shared Whiteboard
-  package the Free desktop app uses.
-- **Owns:** the browser/cloud app shell, web routing, future auth/cloud
-  storage for the Free line, web deployment, and the platform adapters handed
-  to the shared UI.
-- **Must not own:** shared UI components (those live in
-  `logosforge-whiteboard-shared-ui`), Pro features, Electron-specific code,
-  Python core logic.
-- **Depends on:** `logosforge-whiteboard-shared-ui`,
+- **Status:** **future scaffold** — a placeholder. Do not build this app
+  before the roadmap reaches Phase 6 (architecture repo, `docs/ROADMAP.md`).
+- **Role (future):** the Free web app — an application shell owning
+  web-specific behavior, rendering its UI from the same shared Whiteboard
+  package the Free desktop app will use.
+- **Will own:** the browser/cloud app shell, web routing, future auth/cloud
+  storage for the Free line, web deployment.
+- **Must not own:** shared UI components, Pro features, Electron-specific
+  code, Python core logic.
+- **Will depend on:** `logosforge-whiteboard-shared-ui`,
   `logosforge-ui-contracts`, and the `storyplanner` API.
 
 Before changing anything here, read this repo's `CLAUDE.md` and the
-architecture repo's `docs/REPO_MAP.md` and `docs/CHANGE_PROTOCOL.md`. UI
-changes that both Free apps need go to the shared UI package first — not
-here.
+architecture repo's `docs/REPO_MAP.md` and `docs/CHANGE_PROTOCOL.md`.

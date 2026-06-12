@@ -5,13 +5,20 @@
 > If this file ever disagrees with the architecture repo, the architecture
 > repo wins.
 
+> **Status: FUTURE SCAFFOLD — no real application code lives here yet.**
+> The Pro line is entirely future. Do not scaffold, build, or integrate this
+> package until the roadmap in `fopearcano/logosforge-architecture`
+> (`docs/ROADMAP.md`) explicitly reaches **Phase 5**. Today the only real
+> LogosForge code is `storyplanner` (Python core + app) and
+> `logosforge-desktop` (Free Whiteboard Electron alpha).
+
 ## Repo identity
 
-This repo owns the **Pro/Studio shared React UI** (LogosForge Studio). It is
-**used by `logosforge-desktop-pro` and `logosforge-web-pro`** — both Pro apps
-render their entire Studio interface from this package. It is
-**platform-neutral**: every component must run unchanged in an Electron
-renderer and in a plain browser.
+This repo will own the **Pro/Studio shared React UI** (LogosForge Studio).
+It will be **used by `logosforge-desktop-pro` and `logosforge-web-pro`** —
+both future Pro apps will render their entire Studio interface from this
+package. It is **platform-neutral**: every component must run unchanged in
+an Electron renderer and in a plain browser.
 
 ## What this repo owns
 

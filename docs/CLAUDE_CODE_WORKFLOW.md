@@ -1,18 +1,27 @@
 # LogosForge — Claude Code Workflow
 
 How to run Claude Code sessions across the LogosForge ecosystem without
-leaking responsibilities between repos. The golden rule from
-[`OWNERSHIP_RULES.md`](OWNERSHIP_RULES.md) applies to every session:
+leaking responsibilities between repos — or building in repos that aren't
+real yet. The golden rule from [`OWNERSHIP_RULES.md`](OWNERSHIP_RULES.md)
+applies to every session:
 
 ```txt
 One repo = one responsibility.
 A change belongs to the lowest shared layer that needs it.
 ```
 
-Before any session, answer the questions in
-[`CHANGE_PROTOCOL.md`](CHANGE_PROTOCOL.md). Start every session by pasting
-[`../prompts/00-global-context.md`](../prompts/00-global-context.md) so Claude
-has the repo map and rules.
+## Current reality
+
+Only **`storyplanner`** (Python core + existing Python app) and
+**`logosforge-desktop`** (Free Whiteboard Electron alpha, which owns its own
+working UI) contain real code. Everything else is a future scaffold.
+
+That makes today's workflow simple: almost every session is in one of those
+two repos (or in this docs repo). **Never open a future scaffold repo for
+real work** unless the roadmap phase for it has explicitly begun
+([`ROADMAP.md`](ROADMAP.md)). Before any session, answer the questions in
+[`CHANGE_PROTOCOL.md`](CHANGE_PROTOCOL.md), and start by pasting
+[`../prompts/00-global-context.md`](../prompts/00-global-context.md).
 
 ## The normal workflow
 
@@ -22,21 +31,23 @@ has the repo map and rules.
 Open only the repo that owns the change.
 ```
 
-Do not open sibling repos "for context." If the change is genuinely contained
-in one repo, one session in that repo is the whole job.
+Do not open sibling repos "for context." Today this covers nearly all work:
+core/backend changes in `storyplanner`; app and UI changes in
+`logosforge-desktop`.
 
-### Shared change (shared package + consumer)
+### Shared change (shared package + consumer) — future pattern
 
 ```txt
 Update shared repo first.
 Then update consuming app repo.
 ```
 
-Never the reverse. Consumers adapt to shared packages; shared packages never
-adapt to one consumer at the expense of the other. If a "shared" change is
-really only needed by one app, it isn't shared — it belongs in that app.
+This pattern activates only once a shared package actually exists (Phase 3+).
+Never the reverse, and never against a scaffold: while
+`logosforge-whiteboard-shared-ui` is a placeholder, there is no "shared repo"
+to update — Free UI changes simply go to `logosforge-desktop`.
 
-### Core/API change (full cascade)
+### Core/API change — full cascade (target state)
 
 ```txt
 1. Update storyplanner.
@@ -45,98 +56,88 @@ really only needed by one app, it isn't shared — it belongs in that app.
 4. Update app repo if integration needs it.
 ```
 
-Each step is its own session in its own repo, in this order. Stop the cascade
-as early as possible: an internal core refactor that doesn't change the API
-ends at step 1; an API change that no UI displays yet ends at step 2.
+**Today the cascade collapses to two steps**, because steps 2 and 3 involve
+repos that don't exist as real code yet:
+
+```txt
+1. Update storyplanner.
+2. Update logosforge-desktop if the Free alpha consumes the change.
+```
+
+Stop the cascade as early as possible: an internal core refactor that changes
+no behavior the alpha sees ends at step 1.
 
 ## Worked examples
 
-### Changing Pro UI
-
-*"Make the Studio timeline panel show parallel tracks."*
-
-Both Pro apps render the timeline, so it lives in the shared package.
-
-1. `logosforge-pro-shared-ui` — change the timeline panel. **Done.**
-2. `logosforge-desktop-pro` / `logosforge-web-pro` — only if the integration
-   surface changed (new props, new events to wire). Otherwise they just pick
-   up the new package version.
-
-Do not touch: `storyplanner`, `logosforge-ui-contracts` (unless the timeline
-needs new data — then it's a core/API change and starts at step 1 of the
-cascade), anything in the Free line.
-
-### Changing Whiteboard UI
+### Changing Whiteboard UI — TODAY
 
 *"Simplify the Free writing toolbar."*
 
-1. `logosforge-whiteboard-shared-ui` — change the toolbar. **Done.**
-2. `logosforge-desktop` / `logosforge-web` — only if the integration surface
-   changed.
+The working Free UI lives in the Electron alpha.
 
-Do not touch: the Pro line, the contracts, the core.
+1. `logosforge-desktop` — change the toolbar. **Done.**
 
-### Fixing an Electron file dialog
+Do not touch: `logosforge-whiteboard-shared-ui` (a scaffold — there is no
+shared toolbar to change), the core, anything Pro. *(After a future
+extraction — Phases 3–4 — this kind of change would go to the shared package
+first.)*
 
-*"The Save As dialog opens in the wrong directory on the Free desktop app."*
+### Fixing an Electron file dialog — TODAY
 
-Local file behavior is desktop-specific.
+*"The Save As dialog opens in the wrong directory."*
 
 1. `logosforge-desktop` — fix the dialog wiring. **Done.**
 
-Do not touch: `logosforge-whiteboard-shared-ui` (the shared UI is
-platform-neutral and knows nothing about Electron dialogs). If the Pro
-desktop app has the same bug, that is a **separate fix** in
-`logosforge-desktop-pro` — the two desktop apps do not share Electron code.
-
-### Adding local Whisper buffering
-
-*"Buffer microphone audio locally and feed it to Whisper."*
-
-Local audio capture and buffering is Pro desktop-specific behavior.
-
-1. `logosforge-desktop-pro` — implement capture and buffering. **Done**, if
-   self-contained.
-2. If the Studio UI needs a generic surface (e.g., a recording indicator),
-   the platform-neutral component goes in `logosforge-pro-shared-ui`, driven
-   by props/events — the Electron wiring stays in `logosforge-desktop-pro`.
-3. If desktop and web Pro apps must agree on command/event names for
-   transcription, those names go in `logosforge-ui-contracts`.
-
-Do not touch: the Free line, `storyplanner` (unless transcription results
-become part of core data — then it's a core/API change).
-
-### Adding a new PSYKE element type
+### Adding a new PSYKE element type — TODAY
 
 *"Add a 'Theme' element to PSYKE."*
 
-PSYKE logic and data live in the core, so this is the full cascade:
+PSYKE logic and data live in the core:
 
-1. `storyplanner` — model, logic, persistence, API surface for the new type.
-2. `logosforge-ui-contracts` — add the type to the PSYKE contract types
-   (and any new commands/events).
-3. Shared UI — `logosforge-pro-shared-ui` (advanced PSYKE) and, if the
-   minimal PSYKE access shows it, `logosforge-whiteboard-shared-ui`.
-4. App repos — only if integration changes.
+1. `storyplanner` — model, logic, persistence, API/backend surface.
+2. `logosforge-desktop` — only if the alpha UI should display the new type.
 
-### Changing an API response shape
+*(Future: once contracts and shared UI exist, this becomes the full cascade
+`storyplanner → contracts → shared UI → apps`.)*
 
-*"The project list endpoint should return word counts."*
+### Changing an API response shape — TODAY
 
-1. `storyplanner` — change the API layer (and core logic computing it).
-2. `logosforge-ui-contracts` — update the response type.
-3. Shared UI packages — update components that consume the type, if any
-   display word counts.
-4. App repos — only if integration changes.
+*"The project list should return word counts."*
+
+1. `storyplanner` — change the core/API layer.
+2. `logosforge-desktop` — update the alpha where it consumes that response,
+   if it does.
+
+*(Future: a contracts update slots in between.)*
+
+### Changing Pro UI — FUTURE (premature today)
+
+*"Make the Studio timeline panel show parallel tracks."*
+
+There is no Studio timeline panel — no Pro code exists anywhere. This task
+is **premature**: say so and stop. When the Pro line begins (Phase 5),
+shared Pro UI work will go to `logosforge-pro-shared-ui`, and Pro desktop
+behavior to `logosforge-desktop-pro`.
+
+### Adding local Whisper buffering — FUTURE (premature today)
+
+*"Buffer microphone audio locally and feed it to Whisper."*
+
+This is planned Pro desktop behavior for `logosforge-desktop-pro`, which is
+a scaffold. Premature until Phase 5 — unless the owner explicitly decides to
+prototype it inside an existing real repo, which is an architecture decision
+to record here first.
 
 ## Session hygiene
 
-- One repo per session. Cross-repo work = an ordered series of sessions
-  following the cascade, not one session editing everything.
+- One repo per session. Cross-repo work = an ordered series of sessions, not
+  one session editing everything.
 - If mid-session you discover work belonging to another repo, **stop** —
-  record it as a follow-up (the prompts in [`../prompts/`](../prompts/) ask
-  Claude to do exactly this) and finish only what the current repo owns.
+  record it as a follow-up and finish only what the current repo owns.
+- **Scaffold protection:** if a task points at a future scaffold (or asks you
+  to refactor a real repo toward one), check [`ROADMAP.md`](ROADMAP.md). If
+  the phase hasn't begun, report that the task is premature instead of doing
+  it.
 - Never copy code between repos to "unblock" — that creates a second owner.
-  Depend on the package, or change the owning repo first.
 - Respect [`DEPENDENCY_POLICY.md`](DEPENDENCY_POLICY.md) in every step; a
   workflow that needs a forbidden import is a wrongly-routed change.

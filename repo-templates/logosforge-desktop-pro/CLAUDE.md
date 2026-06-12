@@ -5,11 +5,18 @@
 > If this file ever disagrees with the architecture repo, the architecture
 > repo wins.
 
+> **Status: FUTURE SCAFFOLD — no real application code lives here yet.**
+> The Pro line is entirely future. Do not scaffold or build this app until
+> the roadmap in `fopearcano/logosforge-architecture` (`docs/ROADMAP.md`)
+> explicitly reaches **Phase 5**. Today the only real LogosForge code is
+> `storyplanner` (Python core + app) and `logosforge-desktop` (Free
+> Whiteboard Electron alpha).
+
 ## Repo identity
 
-This repo is the **Pro Electron desktop app** — LogosForge Studio Desktop,
-part of the Pro/Studio product line, **built over the Python core**
-(`storyplanner`). It is an application shell: it owns what is
+This repo will be the **Pro Electron desktop app** — LogosForge Studio
+Desktop, part of the Pro/Studio product line, **to be built over the Python
+core** (`storyplanner`). It will be an application shell: it owns what is
 *desktop-specific* for the Pro line and renders its UI from the shared Pro
 package.
 

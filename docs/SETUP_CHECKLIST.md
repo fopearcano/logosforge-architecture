@@ -1,66 +1,79 @@
 # LogosForge — Setup Checklist
 
-The end-to-end checklist for standing up the ecosystem, in order. Each item
-points at the template or prompt that does the work. Check items off as the
-ecosystem comes online; keep this file updated so it always reflects reality.
+The end-to-end checklist for the ecosystem, **gated by the phases in
+[`ROADMAP.md`](ROADMAP.md)**. Items under a phase gate must not start before
+that phase explicitly begins. Keep this file updated so it always reflects
+reality.
 
-- [ ] **Create architecture repo**
+## Phases 0–1 — now
+
+- [x] **Create architecture repo**
   `fopearcano/logosforge-architecture` exists and is the control/map repo.
 
-- [ ] **Add docs**
-  All files in [`docs/`](.) exist and agree with each other:
-  `ARCHITECTURE.md`, `REPO_MAP.md`, `OWNERSHIP_RULES.md`,
-  `CLAUDE_CODE_WORKFLOW.md`, `CHANGE_PROTOCOL.md`, `DEPENDENCY_POLICY.md`,
-  `PRODUCT_LINES.md`, `ROADMAP.md`, `SETUP_CHECKLIST.md`.
+- [x] **Add docs**
+  All files in [`docs/`](.) exist, agree with each other, and reflect the
+  current alpha state (real alpha vs future scaffolds).
 
 - [ ] **Copy `CLAUDE.md` template into each repo**
   From [`../repo-templates/`](../repo-templates/), copy `CLAUDE.md` into the
   root of each repo (and paste each `README_ARCHITECTURE_NOTE.md` into that
-  repo's README):
-  - [ ] `fopearcano/storyplanner`
-  - [ ] `fopearcano/logosforge-ui-contracts`
-  - [ ] `fopearcano/logosforge-whiteboard-shared-ui`
-  - [ ] `fopearcano/logosforge-pro-shared-ui`
-  - [ ] `fopearcano/logosforge-desktop`
-  - [ ] `fopearcano/logosforge-desktop-pro`
-  - [ ] `fopearcano/logosforge-web`
-  - [ ] `fopearcano/logosforge-web-pro`
+  repo's README). The scaffold repos' files matter most — they are what stops
+  premature building there:
+  - [ ] `fopearcano/storyplanner` *(real alpha)*
+  - [ ] `fopearcano/logosforge-desktop` *(real alpha)*
+  - [ ] `fopearcano/logosforge-ui-contracts` *(scaffold)*
+  - [ ] `fopearcano/logosforge-whiteboard-shared-ui` *(scaffold)*
+  - [ ] `fopearcano/logosforge-pro-shared-ui` *(scaffold)*
+  - [ ] `fopearcano/logosforge-desktop-pro` *(scaffold)*
+  - [ ] `fopearcano/logosforge-web` *(scaffold)*
+  - [ ] `fopearcano/logosforge-web-pro` *(scaffold)*
+
+## Phase 2 gate — the extraction decision
+
+- [ ] **Decide:** improve `logosforge-desktop` directly, or extract a shared
+  Whiteboard UI package. Record the decision in
+  [`ROADMAP.md`](ROADMAP.md). *(Everything below stays blocked until this is
+  decided.)*
+
+## Phase 3 — only if extraction was chosen
 
 - [ ] **Set up `logosforge-ui-contracts`**
   Run [`../prompts/01-setup-ui-contracts.md`](../prompts/01-setup-ui-contracts.md)
-  inside that repo. Done when the package builds and exports the contract
-  modules.
+  inside that repo.
 
 - [ ] **Set up `logosforge-whiteboard-shared-ui`**
   Run [`../prompts/02-setup-whiteboard-shared-ui.md`](../prompts/02-setup-whiteboard-shared-ui.md)
-  inside that repo. Done when the package builds against the contracts.
+  inside that repo.
 
-- [ ] **Set up `logosforge-pro-shared-ui`**
-  Run [`../prompts/03-setup-pro-shared-ui.md`](../prompts/03-setup-pro-shared-ui.md)
-  inside that repo. Done when the package builds against the contracts.
+## Phase 4 — only after the shared UI is mature
 
 - [ ] **Integrate desktop free**
   Run [`../prompts/04-integrate-whiteboard-desktop.md`](../prompts/04-integrate-whiteboard-desktop.md)
-  inside `logosforge-desktop`. Done when the app renders the shared
-  Whiteboard UI and all Electron-specific behavior stays in the app repo.
+  inside `logosforge-desktop`.
+
+## Phase 5 — Pro line
+
+- [ ] **Set up `logosforge-pro-shared-ui`**
+  Run [`../prompts/03-setup-pro-shared-ui.md`](../prompts/03-setup-pro-shared-ui.md)
+  inside that repo.
 
 - [ ] **Integrate desktop pro**
   Run [`../prompts/05-integrate-pro-desktop.md`](../prompts/05-integrate-pro-desktop.md)
-  inside `logosforge-desktop-pro`. Done when the app runs over the
-  `storyplanner` API and renders the shared Pro UI.
+  inside `logosforge-desktop-pro` (built over `storyplanner`).
+
+## Phase 6 — web versions (later)
 
 - [ ] **Create web free**
   Run [`../prompts/06-setup-whiteboard-web.md`](../prompts/06-setup-whiteboard-web.md)
-  inside `logosforge-web`. Done when the browser app renders the shared
-  Whiteboard UI.
+  inside `logosforge-web`.
 
 - [ ] **Create web pro**
   Run [`../prompts/07-setup-pro-web.md`](../prompts/07-setup-pro-web.md)
-  inside `logosforge-web-pro`. Done when the browser app renders the shared
-  Pro UI.
+  inside `logosforge-web-pro`.
 
-## As-needed (any time)
+## As-needed (any phase)
 
 - [ ] Core/API changes in `storyplanner` — always via
-  [`../prompts/08-update-storyplanner-api.md`](../prompts/08-update-storyplanner-api.md),
-  always followed by a contracts update if the API surface changed.
+  [`../prompts/08-update-storyplanner-api.md`](../prompts/08-update-storyplanner-api.md).
+  Downstream follow-ups go to `logosforge-desktop` today; to
+  `logosforge-ui-contracts` as well once it exists (Phase 3+).

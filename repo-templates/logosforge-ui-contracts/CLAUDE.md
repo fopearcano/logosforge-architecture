@@ -5,12 +5,20 @@
 > If this file ever disagrees with the architecture repo, the architecture
 > repo wins.
 
+> **Status: FUTURE SCAFFOLD — no real application code lives here yet.**
+> Do not scaffold, build, or integrate this package until the roadmap in
+> `fopearcano/logosforge-architecture` (`docs/ROADMAP.md`) explicitly reaches
+> **Phase 3** — and only if the Phase 2 decision chose extracting a shared
+> UI. Today the only real LogosForge code is `storyplanner` (Python core +
+> app) and `logosforge-desktop` (Free Whiteboard Electron alpha).
+
 ## Repo identity
 
-This repo is the **shared language** of the LogosForge ecosystem: the
-TypeScript contracts package that mirrors the `storyplanner` API so every
-frontend — Free and Pro, desktop and web — speaks the same types, command
-names, and event names.
+This repo will be the **shared language** of the LogosForge ecosystem: the
+TypeScript contracts package that will mirror the `storyplanner` API so
+every frontend — Free and Pro, desktop and web — speaks the same types,
+command names, and event names. Nothing is built here yet, and nothing
+consumes this package today.
 
 ## What this repo owns
 
@@ -38,7 +46,7 @@ needs runtime behavior, it is routed to the wrong repo.
   Zero runtime dependencies.
 - **Forbidden:** importing anything from app repos or shared UI packages.
   Rule: `contracts importing app code` is banned — every frontend in the
-  ecosystem depends on this package, so anything it imports, they all
+  ecosystem will depend on this package, so anything it imports, they all
   inherit.
 
 ## Update rules
@@ -49,8 +57,8 @@ needs runtime behavior, it is routed to the wrong repo.
   implement.
 - Order in the cascade: `storyplanner → THIS REPO → shared UI → apps`.
   Downstream consumers (`logosforge-whiteboard-shared-ui`,
-  `logosforge-pro-shared-ui`, and all four apps) update after this repo
-  releases.
+  `logosforge-pro-shared-ui`, and the apps, as each becomes real) update
+  after this repo releases.
 - Breaking type changes should be explicit and versioned so consumers can
   migrate deliberately.
 

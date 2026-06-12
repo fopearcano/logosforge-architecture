@@ -7,21 +7,26 @@
 ---
 
 You are working in `fopearcano/storyplanner` — **LogosForge Core**, the
-canonical Python core and single source of truth of the LogosForge
-ecosystem.
+canonical Python core **and existing Python app**, single source of truth of
+the LogosForge ecosystem. **Status: real alpha** — this prompt may run in
+any roadmap phase, whenever a genuine core/API change is needed.
 
 ## Ecosystem context
 
-This core owns all behavior and data: Python core logic, project logic, data
-models, PSYKE logic, assistant logic, import/export logic, and the API layer.
-Every LogosForge frontend consumes it through that API:
-`fopearcano/logosforge-ui-contracts` mirrors the API as TypeScript types;
-two platform-neutral shared UI packages
-(`logosforge-whiteboard-shared-ui` — Free/Whiteboard line,
-`logosforge-pro-shared-ui` — Pro/Studio line) and four apps
-(`logosforge-desktop`, `logosforge-web`, `logosforge-desktop-pro`,
-`logosforge-web-pro`) sit above the contracts. The architecture/control repo
-is `fopearcano/logosforge-architecture`.
+This core owns all behavior and data: Python core logic and the existing
+Python app, project logic, data models, PSYKE logic, assistant logic,
+import/export logic, and API/backend logic.
+
+**Current reality:** the only other repo with real code is the Free
+Whiteboard Electron alpha (`fopearcano/logosforge-desktop`), which owns its
+own working UI. The contracts package (`logosforge-ui-contracts`), the
+shared UI packages (`logosforge-whiteboard-shared-ui`,
+`logosforge-pro-shared-ui`), and the remaining apps
+(`logosforge-desktop-pro`, `logosforge-web`, `logosforge-web-pro`) are
+**future scaffolds** — in the target architecture they will consume this
+core through its API, but nothing consumes it through shared packages
+today. The architecture/control repo is
+`fopearcano/logosforge-architecture`.
 
 Rules that bind this session:
 
@@ -29,13 +34,16 @@ Rules that bind this session:
   visual. Frontend changes belong elsewhere.
 - **`storyplanner API -> no frontend dependency`**: never import, vendor, or
   reference frontend code, the contracts package, or any app repo.
-- Changes flow downstream only:
-  `storyplanner → logosforge-ui-contracts → shared UI → apps`. This session
-  is step 1; later steps happen in their own repos, in their own sessions.
+- Changes flow downstream only. **Today** the only downstream consumer to
+  consider is `logosforge-desktop` (the Free alpha). The target cascade
+  `storyplanner → logosforge-ui-contracts → shared UI → apps` activates
+  stage by stage as those future layers become real (Phase 3+). This session
+  is always step 1; later steps happen in their own repos, in their own
+  sessions.
 - The API layer is the only entry point for frontends — no app-specific side
-  doors that bypass the shared contracts.
+  doors.
 - Edit only this repo. Work for other repos goes in the final
-  **Contract follow-ups** list.
+  **Downstream follow-ups** list.
 
 ## Task
 
@@ -55,8 +63,9 @@ Apply the requested core/API change, end to end **within this repo**.
 5. **Tests.** Add/update tests for the changed behavior and API surface; run
    the test suite and report results honestly.
 6. **Document the new API surface** precisely (shapes, names, semantics,
-   error cases) — this description is what the contracts session will
-   implement.
+   error cases) — this description is what downstream sessions will work
+   from (today: `logosforge-desktop`; in the future, also the contracts
+   package).
 
 ## Guardrails
 
@@ -69,8 +78,10 @@ Apply the requested core/API change, end to end **within this repo**.
 ## Done when
 
 - The core change is implemented and tested in this repo.
-- The session ends with a **Contract follow-ups** section that lists, item by
-  item, exactly what must change in `logosforge-ui-contracts` (new/changed
-  types, commands, events, with their shapes) — or states explicitly that
-  the API surface is unchanged and no downstream work is needed.
+- The session ends with a **Downstream follow-ups** section that lists, item
+  by item: what `logosforge-desktop` (the Free alpha) must adapt to — and,
+  **only once `logosforge-ui-contracts` exists** (Phase 3+), exactly what
+  must change there (new/changed types, commands, events, with their
+  shapes). Or it states explicitly that the API surface is unchanged and no
+  downstream work is needed.
 - Any further cascade (shared UI, apps) is named but **not** performed here.

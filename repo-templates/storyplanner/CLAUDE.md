@@ -7,18 +7,25 @@
 
 ## Repo identity
 
-This repo is the **canonical Python core** of LogosForge — the single source
-of truth for all behavior and data. Every LogosForge product (Whiteboard and
-Studio, desktop and web) is built over this core through its API layer.
+This repo is the **canonical Python core of LogosForge — and the existing
+Python app**. It is the single source of truth for all core behavior and
+data.
+
+**Status: real alpha.** This is one of only two LogosForge repos containing
+real application code (the other is the Free Whiteboard Electron alpha,
+`logosforge-desktop`). In the target architecture, every LogosForge product
+(Whiteboard and Studio, desktop and web) will be built over this core
+through its API layer — today those shared packages and extra apps are
+future scaffolds.
 
 ## What this repo owns
 
-- Python core logic
+- Python core logic — and the existing Python app
 - Project logic and data models
 - PSYKE logic
 - Assistant logic
 - Import/export logic
-- The API layer that all frontends consume
+- API/backend logic — the API layer frontends consume (and will consume)
 
 ## What this repo must NOT own
 
@@ -43,13 +50,15 @@ or behaves in a UI, stop: route it to the owning repo via the repo map in
 
 ## Update rules
 
-- Changes flow **downstream only**:
-  `storyplanner → logosforge-ui-contracts → shared UI → apps`. Never adapt
-  the core to a frontend; frontends adapt to the core.
-- When the API surface changes (endpoints, payload shapes, document models,
-  commands, events), `logosforge-ui-contracts` **must** be updated to match —
-  in its own session in that repo. End any API-changing session by listing
-  the exact contract follow-ups.
+- Changes flow **downstream only**. Target cascade:
+  `storyplanner → logosforge-ui-contracts → shared UI → apps` — but the
+  contracts and shared-UI stages are **future**; today the only downstream
+  consumer to consider is the Free desktop alpha (`logosforge-desktop`).
+  Never adapt the core to a frontend; frontends adapt to the core.
+- When the API/backend surface changes: **today**, record what the Free
+  desktop alpha must adapt to as a follow-up for `logosforge-desktop`.
+  **Once `logosforge-ui-contracts` exists** (it is a future scaffold today),
+  it must additionally be updated to match, in its own session in that repo.
 - The API layer is the only entry point for frontends. Do not add side doors,
   private hooks for one app, or frontend-specific endpoints that bypass the
   shared contracts.

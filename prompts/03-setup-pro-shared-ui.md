@@ -1,6 +1,13 @@
 # Prompt 03 — Set up `logosforge-pro-shared-ui`
 
 > Run this prompt inside `fopearcano/logosforge-pro-shared-ui` **only**.
+>
+> **⛔ Phase gate — do not run early.** This repo is a **future scaffold**
+> and the Pro line is entirely future — no Pro code exists anywhere. Run
+> this prompt only when the LogosForge roadmap
+> (`fopearcano/logosforge-architecture` → `docs/ROADMAP.md`) has explicitly
+> reached **Phase 5**. If the task does not state that Phase 5 has begun,
+> stop and say the work is premature.
 
 ---
 
@@ -13,11 +20,12 @@ Pro Shared UI** package — the shared React UI for the Pro/Studio product line
 LogosForge has one Python core (`fopearcano/storyplanner`), one shared
 TypeScript contracts package (`fopearcano/logosforge-ui-contracts` — API
 types, document models, command/event names), and two product lines over
-them. The Pro line is THIS package plus its two consumers:
-`fopearcano/logosforge-desktop-pro` (Pro Electron app built over the Python
-core; local AI, local Whisper buffering) and `fopearcano/logosforge-web-pro`
-(future Pro web app; future auth/cloud sync, remote AI services). The Free
-line (`logosforge-whiteboard-shared-ui`, `logosforge-desktop`,
+them. The Pro line will be THIS package plus its two consumers:
+`fopearcano/logosforge-desktop-pro` (future Pro Electron app, to be built
+over the Python core; local AI, local Whisper buffering) and
+`fopearcano/logosforge-web-pro` (future Pro web app; future auth/cloud sync,
+remote AI services). The Free line (`logosforge-desktop` — the real
+Electron alpha — plus the future `logosforge-whiteboard-shared-ui` and
 `logosforge-web`) is separate and must stay separate. The
 architecture/control repo is `fopearcano/logosforge-architecture`.
 

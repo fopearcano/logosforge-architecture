@@ -75,8 +75,14 @@ else.
 ## Editing guidance
 
 - Keep ecosystem facts identical across all files: repo names, product names
-  (Whiteboard = Free, Studio = Pro), ownership boundaries, and dependency
-  rules.
+  (Whiteboard = Free, Studio = Pro), **repo status (real alpha vs future
+  scaffold)**, ownership boundaries, and dependency rules.
+- Keep the real-vs-future distinction accurate: today only `storyplanner`
+  (Python core + app) and `logosforge-desktop` (Free Whiteboard Electron
+  alpha, which owns its own working UI) contain real application code; the
+  other six product repos are future scaffolds. Never describe future
+  integrations (contracts, shared UI consumption, Pro/web apps) as if they
+  already exist or are active workflows.
 - Prompts in `prompts/` must stay **self-contained**: each one carries enough
   architecture context to be pasted into a fresh Claude Code session with no
   other files open.
