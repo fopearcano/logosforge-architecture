@@ -24,12 +24,45 @@ its phase explicitly begins. The matching checklist is
 
 ## Phase 2 — The extraction decision
 
-- **Decide whether to improve the existing Free Desktop app directly or
-  extract a shared Whiteboard UI package.**
-- This is an explicit owner decision, recorded in this file when made.
-  Until then, all Free UI work continues inside `logosforge-desktop`.
+> ### ✅ DECIDED — 2026-06-12: improve `logosforge-desktop` directly.
+> ### Shared-UI extraction is DEFERRED.
+>
+> Recorded at the owner's request. All Free UI work continues inside
+> `logosforge-desktop`. Phases 3–4 are **dormant** until a re-evaluation
+> trigger below fires and extraction is explicitly chosen.
 
-## Phase 3 — Shared layers (only if extraction was chosen)
+**Rationale:**
+
+- A shared Whiteboard UI package would have exactly **one real consumer**
+  today — the desktop alpha. `logosforge-web` is Phase 6 ("later"). A shared
+  package with one consumer is pure overhead: package/build/versioning tax
+  on every UI change, slower alpha iteration, no reuse benefit.
+- The alpha UI is still evolving. Extracting now would freeze unstable
+  component boundaries into a public package API. Extract from stability,
+  not toward it.
+- The Pro line — the next major build target (Phase 5) — deliberately does
+  **not** consume Whiteboard UI, so extraction unblocks nothing on the Pro
+  path.
+- The decision is cheap to reverse: nothing else depends on it, and the
+  scaffold repos stay parked either way.
+
+**Re-evaluation triggers — revisit extraction when any of these fires:**
+
+1. `logosforge-web` moves into actual planning (Phase 6 becomes real work).
+2. The Free desktop UI has stabilized: component boundaries are clear and
+   churn is low.
+3. A genuine second consumer of the Whiteboard UI appears and code is
+   actually being duplicated.
+
+To flip the decision: edit this block, then update the files that reference
+it (`README.md`, `docs/ARCHITECTURE.md`, `docs/PRODUCT_LINES.md`,
+`docs/SETUP_CHECKLIST.md`, `prompts/00-global-context.md`,
+`repo-templates/logosforge-desktop/*`) in the same change.
+
+## Phase 3 — Shared layers (only if extraction is chosen)
+
+> **Status: dormant** — extraction was deferred by the Phase 2 decision.
+> Do not start.
 
 - Build `logosforge-ui-contracts` *(prompt
   [`01-setup-ui-contracts.md`](../prompts/01-setup-ui-contracts.md))*
@@ -37,6 +70,8 @@ its phase explicitly begins. The matching checklist is
   [`02-setup-whiteboard-shared-ui.md`](../prompts/02-setup-whiteboard-shared-ui.md))*
 
 ## Phase 4 — Free desktop integration (only after the shared UI is mature)
+
+> **Status: dormant** — depends on Phase 3, which is dormant.
 
 - Integrate the shared Whiteboard UI into `logosforge-desktop` *(prompt
   [`04-integrate-whiteboard-desktop.md`](../prompts/04-integrate-whiteboard-desktop.md))*

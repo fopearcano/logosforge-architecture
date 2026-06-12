@@ -28,6 +28,10 @@ plans, not active workflows**. Nothing currently integrates with anything.
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the current-reality
 map and [`docs/ROADMAP.md`](docs/ROADMAP.md) for the phases.
 
+**Phase 2 decision (2026-06-12):** improve the desktop alpha **directly**;
+shared-UI extraction is **deferred** (Phases 3–4 dormant). Rationale and
+re-evaluation triggers: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
 ## Purpose
 
 This repo is the single source of truth for:

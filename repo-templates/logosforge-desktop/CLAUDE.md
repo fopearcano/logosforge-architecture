@@ -49,8 +49,10 @@ the current working Free Whiteboard UI.
 ## Update rules
 
 - Edit this repo for Free desktop behavior **and — today — for the Free
-  Whiteboard UI itself.** The UI lives here until extraction is decided
-  (roadmap Phase 2) and a shared package is built and mature (Phases 3–4).
+  Whiteboard UI itself.** The UI lives here: the Phase 2 decision
+  (2026-06-12) chose **improving this app directly**, and shared-UI
+  extraction is deferred until the roadmap's re-evaluation triggers fire
+  (Phases 3–4 are dormant — see the architecture repo's `docs/ROADMAP.md`).
 - Do **not** refactor this app toward a shared UI package, extract
   components "in preparation," or wire in scaffold packages unless
   explicitly instructed that the roadmap phase has begun

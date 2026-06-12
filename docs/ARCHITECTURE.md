@@ -181,8 +181,9 @@ The Free product is **LogosForge Whiteboard**.
   happens after the shared package is real and mature.
 - `logosforge-whiteboard-shared-ui` — **FUTURE SCAFFOLD.** The planned shared
   React UI for the Free line (simple writing UI, Whiteboard shell, minimal
-  outline, minimal PSYKE access, Free visual identity). Whether to extract
-  it at all is an explicit roadmap decision (Phase 2).
+  outline, minimal PSYKE access, Free visual identity). The Phase 2 decision
+  (2026-06-12) **deferred extraction** — the alpha is improved directly until
+  a re-evaluation trigger in [`ROADMAP.md`](ROADMAP.md) fires.
 - `logosforge-web` — **FUTURE SCAFFOLD.** The planned Free web app.
 
 ### Pro / Studio line — ENTIRELY FUTURE

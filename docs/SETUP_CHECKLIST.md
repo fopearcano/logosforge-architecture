@@ -30,12 +30,12 @@ reality.
 
 ## Phase 2 gate — the extraction decision
 
-- [ ] **Decide:** improve `logosforge-desktop` directly, or extract a shared
-  Whiteboard UI package. Record the decision in
-  [`ROADMAP.md`](ROADMAP.md). *(Everything below stays blocked until this is
-  decided.)*
+- [x] **Decided (2026-06-12):** improve `logosforge-desktop` directly;
+  shared-UI extraction **deferred**. Recorded with rationale and
+  re-evaluation triggers in [`ROADMAP.md`](ROADMAP.md). *(Phases 3–4 below
+  are dormant until a trigger fires and extraction is explicitly chosen.)*
 
-## Phase 3 — only if extraction was chosen
+## Phase 3 — dormant (extraction deferred; see Phase 2 decision)
 
 - [ ] **Set up `logosforge-ui-contracts`**
   Run [`../prompts/01-setup-ui-contracts.md`](../prompts/01-setup-ui-contracts.md)
@@ -45,7 +45,7 @@ reality.
   Run [`../prompts/02-setup-whiteboard-shared-ui.md`](../prompts/02-setup-whiteboard-shared-ui.md)
   inside that repo.
 
-## Phase 4 — only after the shared UI is mature
+## Phase 4 — dormant (depends on Phase 3; only after the shared UI is mature)
 
 - [ ] **Integrate desktop free**
   Run [`../prompts/04-integrate-whiteboard-desktop.md`](../prompts/04-integrate-whiteboard-desktop.md)

@@ -55,6 +55,11 @@ contracts package, and no cross-repo integration of any kind yet. Those are
 **future plans**, gated by the roadmap
 (`logosforge-architecture` → `docs/ROADMAP.md`, Phases 0–6).
 
+**Phase 2 decision (2026-06-12): improve the desktop alpha directly —
+shared-UI extraction is deferred.** Phases 3–4 are dormant. Treat any
+extraction, contracts, or integration task as premature unless the roadmap
+explicitly changes.
+
 ## Repo map
 
 | Repo | Status | Product/layer | Role |

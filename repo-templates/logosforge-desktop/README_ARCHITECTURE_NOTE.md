@@ -12,8 +12,9 @@ architecture/control repo
   `storyplanner`).
 - **Role:** the Free Whiteboard Electron alpha. It currently owns its
   Electron behavior **and the working Free Whiteboard UI** — and keeps
-  owning that UI until a shared UI package is actually built and mature
-  (a future roadmap decision, Phases 2–4).
+  owning that UI: the Phase 2 decision (2026-06-12) chose improving this app
+  directly, deferring shared-UI extraction (see the architecture repo's
+  `docs/ROADMAP.md`).
 - **Owns:** Electron wiring, local file behavior, native menus, desktop
   packaging, and the current Free Whiteboard UI.
 - **Must not own:** Pro features, Python core logic, web-specific code,

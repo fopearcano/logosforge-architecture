@@ -14,7 +14,7 @@ the Pro line is entirely future.
 | | |
 | --- | --- |
 | Desktop app | `fopearcano/logosforge-desktop` — **real alpha**: the current working Free desktop app, which owns its own working UI today |
-| Shared UI | `fopearcano/logosforge-whiteboard-shared-ui` — **future scaffold** (extraction is a Phase 2 decision) |
+| Shared UI | `fopearcano/logosforge-whiteboard-shared-ui` — **future scaffold** (extraction **deferred** by the Phase 2 decision — see [`ROADMAP.md`](ROADMAP.md)) |
 | Web app | `fopearcano/logosforge-web` — **future scaffold** |
 
 **Whiteboard can be simple — and stylistically different from Pro.** It is
