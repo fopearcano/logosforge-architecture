@@ -19,6 +19,19 @@ This repo is the map of the system — never the system itself.
 - `CLAUDE.md` and README-note templates for every other repo (`repo-templates/`)
 - Reusable, self-contained Claude Code prompts (`prompts/`)
 
+## Dependencies
+
+```txt
+architecture -> no runtime dependency
+```
+
+- This repo depends on **nothing**: no packages, no imports, no build step,
+  no services. Nothing executes from it.
+- No repo depends on this one at runtime either. Its docs, templates, and
+  prompts are read and copied — never imported as code.
+- When this repo and another repo disagree, this repo wins: update the other
+  repo to match (`docs/REPO_MAP.md` is the authoritative table).
+
 ## Hard rules — never violate
 
 - **Do not add app code.** No application features, no business logic, no
